@@ -1,78 +1,99 @@
 import { useEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/gsap'
 
+const stages = [
+  { id: 'ingest', label: 'INGEST', desc: 'Request received' },
+  { id: 'protect', label: 'PROTECT', desc: 'Idempotency check' },
+  { id: 'validate', label: 'VALIDATE', desc: 'Pre-ledger check' },
+  { id: 'orchestrate', label: 'ORCHESTRATE', desc: 'Process + recover' },
+]
+
 export default function TransactionFlow() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const p1Ref = useRef<SVGCircleElement>(null)
-  const p2Ref = useRef<SVGCircleElement>(null)
-  const p3Ref = useRef<SVGCircleElement>(null)
+  const particleRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!containerRef.current || prefersReducedMotion()) return
 
     const ctx = gsap.context(() => {
-      gsap.to('.flow-node', {
-        opacity: 0.8,
+      // Subtle stage pulse
+      gsap.to('.stage-box', {
+        borderColor: 'rgba(0,240,255,0.3)',
         duration: 2.5,
         repeat: -1,
         yoyo: true,
         ease: 'sine.inOut',
-        stagger: { each: 0.5 },
+        stagger: { each: 0.6 },
       })
 
-      const animateParticle = (el: SVGCircleElement, delay: number) => {
+      // Particle animation down the flow
+      const animateParticle = () => {
+        if (!particleRef.current) return
         gsap.fromTo(
-          el,
-          { attr: { cx: 20 } },
-          { attr: { cx: 610 }, duration: 4, repeat: -1, ease: 'none', delay }
+          particleRef.current,
+          { top: '0%', opacity: 0 },
+          {
+            top: '100%',
+            opacity: 1,
+            duration: 3,
+            ease: 'power1.inOut',
+            onComplete: () => {
+              gsap.set(particleRef.current, { opacity: 0 })
+              setTimeout(animateParticle, 1500)
+            },
+          }
         )
       }
 
-      if (p1Ref.current) animateParticle(p1Ref.current, 0)
-      if (p2Ref.current) animateParticle(p2Ref.current, 1.4)
-      if (p3Ref.current) animateParticle(p3Ref.current, 2.8)
+      setTimeout(animateParticle, 800)
     }, containerRef)
 
     return () => ctx.revert()
   }, [])
 
-  const nodes = [
-    { label: 'Transaction', x: 20, accent: false },
-    { label: 'Orchestration', x: 195, accent: false },
-    { label: 'Event', x: 370, accent: false },
-    { label: 'Verified State', x: 510, accent: true },
-  ]
-
   return (
-    <div ref={containerRef} className="w-full max-w-[640px] select-none">
-      <svg viewBox="0 0 630 120" width="100%" height="auto" className="overflow-visible" aria-hidden="true">
-        {[[140, 195], [315, 370], [490, 510]].map(([x1, x2], i) => (
-          <line key={i} x1={x1} y1={60} x2={x2} y2={60} stroke="#00F0FF" strokeWidth="1.5" strokeOpacity="0.15" />
+    <div ref={containerRef} className="w-full max-w-xs mx-auto select-none relative">
+      {/* Vertical flow */}
+      <div className="flex flex-col gap-0 relative">
+        {stages.map((stage, i) => (
+          <div key={stage.id} className="flex flex-col items-center">
+            <div className="stage-box w-full border border-white/10 rounded-lg px-4 py-4 bg-[#0f0f0f] transition-all duration-500">
+              <div className="flex items-center justify-between mb-1">
+                <span className="font-mono text-[10px] tracking-[2px] text-white/30 uppercase">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="text-sm font-semibold text-white tracking-tight">
+                  {stage.label}
+                </span>
+              </div>
+              <p className="text-[11px] text-white/40 text-right">{stage.desc}</p>
+            </div>
+            {i < stages.length - 1 && (
+              <div className="relative w-px h-8 bg-white/10 my-1">
+                {i === 0 && (
+                  <div
+                    ref={particleRef}
+                    className="absolute left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#00F0FF] particle-glow"
+                    style={{ top: '0%' }}
+                  />
+                )}
+              </div>
+            )}
+          </div>
         ))}
 
-        {nodes.map((node) => (
-          <g key={node.label} className="flow-node">
-            <rect x={node.x} y={35} width={120} height={50} rx={8} fill="#141414"
-              stroke={node.accent ? '#00F0FF' : 'rgba(255,255,255,0.1)'}
-              strokeWidth={node.accent ? 1.5 : 1}
-            />
-            <text x={node.x + 60} y={65} textAnchor="middle"
-              fill={node.accent ? '#00F0FF' : '#cccccc'}
-              fontSize={12} fontFamily="Inter, sans-serif"
-              fontWeight={node.accent ? 600 : 400}
-            >
-              {node.label}
-            </text>
-          </g>
-        ))}
+        {/* Final state */}
+        <div className="mt-1">
+          <div className="w-full border border-[#00F0FF]/30 rounded-lg px-4 py-4 bg-[#00F0FF]/5 text-center">
+            <span className="text-sm font-semibold text-[#00F0FF] tracking-tight">
+              FINAL STATE
+            </span>
+          </div>
+        </div>
+      </div>
 
-        <circle ref={p1Ref} cx={20} cy={60} r={3.5} fill="#00F0FF" className="particle-glow" />
-        <circle ref={p2Ref} cx={20} cy={60} r={3} fill="#00F0FF" opacity={0.7} className="particle-glow" />
-        <circle ref={p3Ref} cx={20} cy={60} r={2.5} fill="#00F0FF" opacity={0.5} className="particle-glow" />
-      </svg>
-
-      <p className="text-center font-mono text-[10px] tracking-[3px] text-[#00F0FF]/40 mt-4 uppercase">
-        Asynchronous State Coordination
+      <p className="text-center font-mono text-[9px] tracking-[3px] text-[#00F0FF]/40 mt-4 uppercase">
+        Transaction Journey
       </p>
     </div>
   )

@@ -3,24 +3,24 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from '../../lib/gsap'
 
 const items = [
   {
-    id: 'coordinate',
-    label: 'Coordinate',
-    description: 'Bring transaction events into a controlled flow.',
+    id: 'idempotency',
+    label: 'Idempotency Guard',
+    description: 'Prevent duplicate event processing before it reaches the transaction flow.',
   },
   {
-    id: 'validate',
-    label: 'Validate',
-    description: 'Evaluate incoming events before advancing transaction state.',
+    id: 'preledger',
+    label: 'Pre-Ledger Validation',
+    description: 'Verify account state and balances before advancing the transaction.',
   },
   {
-    id: 'protect',
-    label: 'Protect',
-    description: 'Identify repeated events before they create inconsistent processing.',
+    id: 'async',
+    label: 'Async Event Pipeline',
+    description: 'Process events asynchronously while maintaining transaction order.',
   },
   {
-    id: 'trace',
-    label: 'Trace',
-    description: 'Make the transaction lifecycle easier to follow.',
+    id: 'orchestration',
+    label: 'State Orchestration',
+    description: 'Coordinate external systems, retries, and recovery paths.',
   },
 ]
 
@@ -51,43 +51,27 @@ export default function Capabilities() {
 
       tl.to('.cap-heading', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
         .to('.cap-sub', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
-        .to('.cap-card', {
-          opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out',
-        }, '-=0.3')
+        .to(
+          '.cap-card',
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power3.out',
+          },
+          '-=0.3'
+        )
     }, sectionRef)
-
-    // Hover animations for cards
-    const cards = document.querySelectorAll('.cap-card')
-    const enterHandlers: EventListener[] = []
-    const leaveHandlers: EventListener[] = []
-
-    cards.forEach((card) => {
-      const onEnter = () => {
-        if (reduced) return
-        gsap.to(card, { y: -3, duration: 0.3, ease: 'power2.out' })
-      }
-      const onLeave = () => {
-        if (reduced) return
-        gsap.to(card, { y: 0, duration: 0.3, ease: 'power2.out' })
-      }
-      card.addEventListener('mouseenter', onEnter)
-      card.addEventListener('mouseleave', onLeave)
-      enterHandlers.push(onEnter)
-      leaveHandlers.push(onLeave)
-    })
 
     return () => {
       ctx.revert()
-      cards.forEach((card, i) => {
-        card.removeEventListener('mouseenter', enterHandlers[i])
-        card.removeEventListener('mouseleave', leaveHandlers[i])
-      })
-      ScrollTrigger.getAll().forEach(t => t.kill())
+      ScrollTrigger.getAll().forEach((t) => t.kill())
     }
   }, [])
 
   return (
-    <section ref={sectionRef} id="why" className="section-divider py-32 lg:py-40">
+    <section ref={sectionRef} id="why" className="section-divider py-24 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="max-w-2xl mb-16">
           <p className="cap-heading font-mono text-[11px] tracking-[3px] text-[#00F0FF]/60 uppercase mb-5">
@@ -97,7 +81,7 @@ export default function Capabilities() {
             Designed around reliability.
           </h2>
           <p className="cap-sub text-base lg:text-lg text-white/50 leading-relaxed">
-            Four capabilities represented by the current prototype concept. Not production claims.
+            Capabilities represented by the current prototype concept.
           </p>
         </div>
 
@@ -111,12 +95,8 @@ export default function Capabilities() {
                     0{i + 1}
                   </span>
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3 tracking-tight">
-                  {item.label}
-                </h3>
-                <p className="text-sm text-white/45 leading-relaxed">
-                  {item.description}
-                </p>
+                <h3 className="text-lg font-semibold text-white mb-3 tracking-tight">{item.label}</h3>
+                <p className="text-sm text-white/45 leading-relaxed">{item.description}</p>
               </div>
             </div>
           ))}

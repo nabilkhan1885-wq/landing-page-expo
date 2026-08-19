@@ -3,6 +3,7 @@ import Hero from './components/hero/Hero'
 import Problem from './components/problem/Problem'
 import Concept from './components/concept/Concept'
 import Simulation from './components/simulation/Simulation'
+import FailureHandling from './components/failure/FailureHandling'
 import Capabilities from './components/capabilities/Capabilities'
 import Roadmap from './components/roadmap/Roadmap'
 import CTA from './components/cta/CTA'
@@ -16,6 +17,7 @@ export default function App() {
       <Problem />
       <Concept />
       <Simulation />
+      <FailureHandling />
       <Capabilities />
       <Roadmap />
       <CTA />
