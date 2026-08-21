@@ -100,7 +100,7 @@ export default function CTA() {
 
         <div className="cta-buttons flex flex-wrap items-center justify-center gap-4 mb-12">
           <a
-            href="mailto:hello@flowbridge.io"
+            href="mailto:nabilkhan.tech@gmail.com"
             className="px-10 py-4 bg-white text-[#0A0A0A] rounded-lg font-medium text-sm hover:bg-[#00F0FF] transition-all duration-200 active:scale-[0.98]"
           >
             Talk to the Team
