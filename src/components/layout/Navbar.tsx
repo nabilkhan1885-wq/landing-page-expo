@@ -28,9 +28,6 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
         <a href="/" className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-md bg-[#00F0FF] flex items-center justify-center flex-shrink-0">
-            <span className="text-[#0A0A0A] text-[11px] font-bold leading-none">FB</span>
-          </div>
           <span className="text-white font-semibold text-lg tracking-tight">FlowBridge</span>
         </a>
 
