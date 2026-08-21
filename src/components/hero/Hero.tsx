@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/gsap'
+import TransactionFlow from './TransactionFlow'
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -84,17 +85,17 @@ export default function Hero() {
           </div>
 
           <div className="hero-visual flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-sm p-6 lg:p-8 border border-white/[0.06] rounded-2xl bg-[#0f0f0f] overflow-hidden">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-cover"
-                preload="metadata"
-              >
-                <source src="/flowbridge-hero.mp4" type="video/mp4" />
-              </video>
+            <div className="w-full max-w-sm p-6 lg:p-8 border border-white/[0.06] rounded-2xl bg-[#0f0f0f]">
+              <div className="flex items-center justify-between mb-6">
+                <span className="text-xs font-mono text-white/30 tracking-widest uppercase">
+                  Flow Monitor
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#00F0FF] animate-pulse" />
+                  <span className="text-[10px] font-mono text-[#00F0FF]/60 tracking-wider">ACTIVE</span>
+                </div>
+              </div>
+              <TransactionFlow />
             </div>
           </div>
         </div>

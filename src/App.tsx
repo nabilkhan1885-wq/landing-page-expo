@@ -1,7 +1,6 @@
 import Navbar from './components/layout/Navbar'
 import Hero from './components/hero/Hero'
 import Problem from './components/problem/Problem'
-import Evidence from './components/evidence/Evidence'
 import Concept from './components/concept/Concept'
 import Simulation from './components/simulation/Simulation'
 import FailureHandling from './components/failure/FailureHandling'
@@ -16,7 +15,6 @@ export default function App() {
       <Navbar />
       <Hero />
       <Problem />
-      <Evidence />
       <Concept />
       <Simulation />
       <FailureHandling />
